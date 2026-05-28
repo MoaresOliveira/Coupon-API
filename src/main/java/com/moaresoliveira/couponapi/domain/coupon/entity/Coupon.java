@@ -27,9 +27,6 @@ public class Coupon {
     private LocalDateTime deletedAt;
 
     private Coupon() {}
-
-   
-   
    
     public static Coupon create(
             CouponCode code,
@@ -51,9 +48,6 @@ public class Coupon {
         coupon.validateConstraints();
         return coupon;
     }
-
-   
-   
    
     public static Builder builder() {
         return new Builder();
@@ -103,9 +97,6 @@ public class Coupon {
         }
     }
 
-   
-   
-   
     public void delete() {
         if(this.deleted) {
             throw new CouponAlreadyDeletedException();
@@ -135,9 +126,6 @@ public class Coupon {
             throw new InvalidDescriptionException();
         }
     }
-
-   
-   
    
     public UUID getId() { return id; }
     public CouponCode getCode() { return code; }
@@ -151,9 +139,6 @@ public class Coupon {
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getDeletedAt() { return deletedAt; }
 
-   
-   
-   
     public void setPublished(boolean published) { this.published = published; }
     public void setRedeemed(boolean redeemed) { this.redeemed = redeemed; }
 }

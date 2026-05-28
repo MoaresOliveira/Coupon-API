@@ -1,8 +1,11 @@
 package com.moaresoliveira.couponapi.presentation.swagger;
 
+import com.moaresoliveira.couponapi.presentation.response.CouponResponse;
+import com.moaresoliveira.couponapi.presentation.response.ErrorResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 
@@ -18,6 +21,7 @@ import java.lang.annotation.Target;
                 responseCode = "200",
                 description = "Coupon created successfully",
                 content = @Content(
+                        schema = @Schema(implementation = CouponResponse.class),
                         examples = @ExampleObject(
                                 value = """
                                         {
@@ -38,6 +42,7 @@ import java.lang.annotation.Target;
                 responseCode = "400",
                 description = "Invalid request",
                 content = @Content(
+                        schema = @Schema(implementation = ErrorResponse.class),
                         examples = @ExampleObject(
                                 value = """
                                         {
